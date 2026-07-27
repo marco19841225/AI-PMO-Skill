@@ -1,0 +1,47 @@
+# Ai PMO 配置文件（由配置向导自动生成，请勿手工编辑）
+
+onboarded: false
+config_version: 1
+
+workspace:
+  name: ""
+
+product_lines: []
+
+person_mapping: []
+
+integrations:
+  git: false
+  feishu: false
+  wiki: false
+  notifications: false
+
+testing:
+  enabled: false
+  tc_agent_name: ""
+  tc_agent_id: ""
+  test_owner:
+    name: ""
+    member_id: ""
+    feishu_user_key: ""
+  v2_agent_id: ""
+  v1_v3_v4_owner:
+    name: ""
+    member_id: ""
+    feishu_user_key: ""
+
+operations:
+  enabled: false
+  operator:
+    name: ""
+    username: ""
+    member_id: ""
+    feishu_user_key: ""
+  categories: []
+
+system_agents:
+  product_agent:
+    required: true
+    label: "需求 agent"
+    covers: ["R1", "R2", "RB"]
+    description: "负责需求澄清（R1）和 PRD 撰写（R2），是整个 SDLC 的必要入口"

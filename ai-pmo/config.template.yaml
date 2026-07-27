@@ -1,0 +1,177 @@
+# Ai PMO 配置模板
+# agent 向导会引导你逐项填写，不需要手工编辑此文件。
+# 此模板随 skill 版本更新，仅作为字段参考。
+
+# ── 元信息（agent 自动维护） ──
+# onboarded: 向导完成后自动设为 true
+# config_version: 用于版本迁移检测
+onboarded: false
+config_version: 1
+
+# ── 工作区 ──
+workspace:
+  name: ""
+  # 例: "我的工作区"
+
+# ── 产品线 ──
+product_lines:
+  - name: ""
+    # 例: "我的产品"
+    keywords: []
+    # 例: ["agent", "AI", "智能"]
+    repo_url: ""
+    # 例: "git@git.example.com:team/product-design.git"
+    frontend_repo_url: ""
+    # 例: "git@git.example.com:team/frontend.git"
+    branch_pattern: "v{version}-{short_name}"
+    # Spec 分支命名模板
+
+# ── 团队映射 ──
+# role: product（产品）/ dev（开发）/ test（测试）/ ops（运营）
+# 最少 1 人即可启动
+person_mapping:
+  - name: ""
+    # 例: "张三"
+    username: ""
+    # 例: "zhangsan"
+    member_id: ""
+    # Multica member UUID
+    role: ""
+    agent_name: ""
+    # 为此人服务的 agent 名（如有），agent 可在 multica 中列出
+    agent_id: ""
+    feishu_user_key: ""
+    # 飞书用户 key（feishu: true 时需要）
+    open_id: ""
+    # 飞书 open_id（notifications: true 时需要）
+
+# ── 集成开关 ──
+# 全部默认 false，向导中逐项确认
+integrations:
+  git: false
+  feishu: false
+  wiki: false
+  notifications: false
+
+# ── 测试 ──
+testing:
+  enabled: false
+  tc_agent_name: ""
+  # TC 用例设计 agent 名
+  tc_agent_id: ""
+  test_owner:
+    name: ""
+    # 人类测试负责人
+    member_id: ""
+    feishu_user_key: ""
+  v2_agent_id: ""
+  # V2 测试用例执行 agent（可复用 TC agent）
+  v1_v3_v4_owner:
+    name: ""
+    member_id: ""
+    feishu_user_key: ""
+
+# ── 运营 ──
+operations:
+  enabled: false
+  operator:
+    name: ""
+    # 运营负责人
+    username: ""
+    member_id: ""
+    feishu_user_key: ""
+  categories: []
+  # 运营事项分类，每个分类需指定：
+  #   name: 分类名称（如"内容运营"）
+  #   node_key: 飞书模板中对应的执行节点 key（如"state_0"）
+  #   acceptance_node: 飞书模板中对应的验收节点 key（如"state_5"）
+  # 分类由配置向导根据飞书项目实际模板动态生成，无默认值。
+
+# ── 必要 agent 绑定 ──
+# system_agents 标记哪些 agent 是 SDLC 流程的硬依赖
+# product_agent 必须绑定（R1/R2 链路无可替代），否则无法启动
+# test_agent 可选（可关闭 testing 或人类手动跑 TC）
+system_agents:
+  product_agent:
+    required: true
+    label: "需求 agent"
+    covers: ["R1", "R2", "RB"]
+    description: "负责需求澄清（R1）和 PRD 撰写（R2），是整个 SDLC 的必要入口"
+  # 测试 agent 不在此列 — 团队可关闭 testing 或人工执行测试
+
+# ═══════════════════════════════════════════════
+# 以下 section 仅在 integrations.feishu: true 时生效
+# ═══════════════════════════════════════════════
+
+feishu:
+  project_key: ""
+  # 飞书项目 project_key，可在飞书项目 URL 中找到
+  work_item_type: ""
+  # 工作项类型 key，如 "zxcx"
+  template_id: ""
+  # 创建工作项的模板 ID
+  fields:
+    # 语义化字段名 → 实际 field_key 映射
+    plan_month: ""
+    # 例: "field_3fc7ba"
+    category: ""
+    # 需求分类
+    priority: ""
+    # 优先级
+    source: ""
+    # 需求来源
+    plan_url: ""
+    # 策划案地址
+    need_frontend: ""
+    # 需要前端设计（D0 判定开关）
+    need_backend: ""
+    # 需要后端设计（D0 判定开关）
+    test_case_url: ""
+    # 测试用例链接
+    demo_url: ""
+    # 产品 Demo 链接
+
+  # 飞书节点映射 — 由配置向导通过 MCP 自动探查模板节点生成
+  # 以下为示例，实际值根据飞书项目模板而定
+  node_map:
+    started: ""            # 需求规划（此 key 通常固定为 "started"）
+    clarify: ""            # 需求澄清节点
+    design: ""             # 产品设计节点
+    dev_pending: ""        # 待开发节点
+    frontend_dev: ""       # 前端开发节点
+    backend_dev: ""        # 后端开发节点
+    integration: ""        # 联调/自测节点
+    acceptance: ""         # 产品验收节点
+    showcase: ""           # ShowCase 节点
+    test_plan: ""          # 测试计划节点
+    test_case: ""          # 测试用例节点
+    test_round1: ""        # 一轮测试节点
+    test_round2: ""        # 二轮测试节点
+    release_pending: ""    # 待发布节点
+    released: ""           # 已发布节点
+
+  # 飞书字段枚举值 — 由配置向导通过 MCP list_workitem_field_config 自动获取
+  # 无需手工填写。配置向导会查询模板中每个字段的 option_id。
+  plan_month_options: {}
+  # key → 月份数字，value → 飞书 option_id
+
+  field_defaults: {}
+  # key → 字段语义名（category/priority/source），value → 飞书 option_id
+
+wiki:
+  space_id: ""
+  # 飞书知识库 space_id
+  root_node_token: ""
+  # 版本迭代根节点 node_token
+
+# ── 运营 yyissue 配置（feishu: true + operations: true 时有效） ──
+yyissue:
+  project_key: ""
+  # 通常与 feishu.project_key 相同
+  work_item_type: ""
+  # yyissue 工作项类型 key
+  template_id: ""
+  # yyissue 模板 ID
+  link_field_key: ""
+  # 「关联执行需求」字段 key，用于将 yyissue 链接回主工作项
+  # 由配置向导通过 MCP 探查 yyissue 模板字段自动获取
