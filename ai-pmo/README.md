@@ -32,9 +32,6 @@ Ai PMO 是一个开箱即食的 Multica 工作区 skill。新工作区 import �
 - **需求 agent**（硬依赖）：至少绑定一个，否则 SDLC 链路无法启动
 - 其他 agent（测试、开发）可关闭对应的集成开关
 
-## 完整文档
-
-飞书知识库：https://yxgb3sicy7.feishu.cn/wiki/ILD3wIuOniLZnHkSqHDc7aChnbc
 
 ## 文件结构
 
